@@ -1,0 +1,22 @@
+services:
+  mail-relay:
+    build: .
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      MAIL_RELAY_API_TOKEN: ${MAIL_RELAY_API_TOKEN:-}
+      MAIL_RELAY_REQUIRE_AUTH: ${MAIL_RELAY_REQUIRE_AUTH:-false}
+    ports:
+      - "127.0.0.1:${ADMIN_PORT:-8080}:8080"
+    volumes:
+      - relay-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3).close()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  relay-data:

@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!mail_to_webhook.py
+!service.py
+!templates/
+!templates/settings.html
+!static/
+!static/settings.css

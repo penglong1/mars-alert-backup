@@ -1,0 +1,13 @@
+{
+  "imap_host": "imaphz.qiye.163.com",
+  "imap_port": 993,
+  "email": "",
+  "client_password": "",
+  "folder": "INBOX",
+  "from_addresses": ["alerts@example.com"],
+  "subject_contains": ["告警"],
+  "webhook_url": "",
+  "webhook_headers": {},
+  "poll_seconds": 60,
+  "start_from": "new"
+}

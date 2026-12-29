@@ -1,0 +1,89 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #182333;
+  background: #f4f6f9;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(24px, 6vw, 64px) clamp(16px, 5vw, 44px);
+}
+
+.page-header, footer, .status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+h1, h2, p { margin: 0; }
+h1 { font-size: 2rem; letter-spacing: -.05em; }
+h2 { font-size: 1.1rem; margin-bottom: 12px; }
+p, .status span { color: #506075; font-size: .9rem; }
+
+.refresh { color: #244e9c; font-size: .875rem; }
+
+.status, .notice {
+  padding: 12px 18px;
+  margin: 20px 0 12px;
+  border-radius: 8px;
+  background: #e7eefb;
+  color: #244e9c;
+  font-size: .9rem;
+}
+
+.notice.error { background: #ffeded; color: #922e2e; }
+
+form {
+  margin-top: 18px;
+  background: #fff;
+  border: 1px solid #d9e0e9;
+  border-radius: 12px;
+}
+
+section, footer { padding: 20px clamp(16px, 4vw, 28px); }
+section + section, footer { border-top: 1px solid #e3e8f0; }
+section p { margin-bottom: 14px; }
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+
+label { display: grid; gap: 6px; font-size: .875rem; font-weight: 600; }
+input, select, textarea, button { font: inherit; }
+input:not([type="checkbox"]), textarea, select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid #a9b6c7;
+  border-radius: 6px;
+  background: #fff;
+  color: #182333;
+  font-weight: 400;
+}
+
+textarea { resize: vertical; }
+:focus-visible { outline: 2px solid #275ab7; outline-offset: 2px; }
+.toggle { display: flex; align-items: center; gap: 8px; }
+.toggle input { width: 16px; height: 16px; accent-color: #244e9c; }
+button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 7px;
+  color: #fff;
+  background: #244e9c;
+  cursor: pointer;
+}
+
+button:hover { background: #193f85; }
+
+@media (max-width: 560px) {
+  .fields { grid-template-columns: 1fr; }
+}

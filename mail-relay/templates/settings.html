@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>邮件转发设置</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='settings.css') }}">
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div>
+        <h1>邮件转发</h1>
+        <p>网易企业邮箱 · IMAP → Webhook</p>
+      </div>
+      <a class="refresh" href="{{ url_for('settings') }}">刷新状态</a>
+    </header>
+
+    <div class="status" role="status">
+      <strong>{{ status }}</strong>
+      {% if last_success %}<span>上次成功轮询 {{ last_success }}</span>{% endif %}
+    </div>
+    {% if saved %}<p class="notice" role="status">配置已保存</p>{% endif %}
+    {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+
+    <form method="post" action="{{ url_for('settings') }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="revision" value="{{ revision }}">
+
+      <section aria-labelledby="mailbox">
+        <h2 id="mailbox">邮箱登录</h2>
+        <div class="fields">
+          <label>邮箱地址
+            <input name="email" type="email" required value="{{ values.email }}">
+          </label>
+          <label>IMAP 客户端授权码
+            <input name="client_password" type="password" autocomplete="new-password"
+                   {% if configured %}placeholder="留空保留原授权码"{% else %}required{% endif %}>
+          </label>
+          <label>IMAP 服务器
+            <input name="imap_host" required value="{{ values.imap_host }}">
+          </label>
+          <label>IMAP TLS 端口
+            <input name="imap_port" type="number" min="1" max="65535" required value="{{ values.imap_port }}">
+          </label>
+          <label>邮件文件夹
+            <input name="folder" required value="{{ values.folder }}">
+          </label>
+        </div>
+      </section>
+
+      <section aria-labelledby="filters">
+        <h2 id="filters">邮件筛选</h2>
+        <p>每行填一项。两个列表均有值时，发件地址和主题需同时命中。</p>
+        <div class="fields">
+          <label>发件地址
+            <textarea name="from_addresses" rows="3" placeholder="alerts@example.com">{{ values.from_addresses }}</textarea>
+          </label>
+          <label>主题关键词
+            <textarea name="subject_contains" rows="3" placeholder="告警">{{ values.subject_contains }}</textarea>
+          </label>
+        </div>
+      </section>
+
+      <section aria-labelledby="webhook">
+        <h2 id="webhook">Webhook</h2>
+        <div class="fields">
+          <label>接收地址
+            <input name="webhook_url" type="password" inputmode="url" autocomplete="off"
+                   {% if configured %}placeholder="留空保留原地址"{% else %}placeholder="https://…" required{% endif %}>
+          </label>
+          <label>附加请求头（JSON）
+            <textarea name="webhook_headers" rows="2"
+                      placeholder="{{ '留空保留原请求头，填 {} 可清除' if configured else '{}' }}"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section aria-labelledby="schedule">
+        <h2 id="schedule">轮询</h2>
+        <div class="fields">
+          <label>间隔（秒）
+            <input name="poll_seconds" type="number" min="1" required value="{{ values.poll_seconds }}">
+          </label>
+          <label>无历史进度时
+            <select name="start_from">
+              <option value="new" {% if values.start_from == 'new' %}selected{% endif %}>仅处理新邮件</option>
+              <option value="all" {% if values.start_from == 'all' %}selected{% endif %}>回溯文件夹现有邮件</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <footer>
+        <label class="toggle">
+          <input type="checkbox" name="enabled" value="yes" {% if enabled %}checked{% endif %}>
+          启用自动转发
+        </label>
+        <button type="submit">保存配置</button>
+      </footer>
+    </form>
+  </main>
+</body>
+</html>
